@@ -1,0 +1,9 @@
+{
+  "name": "تحدي الذكاء والثقافة",
+  "short_name": "تحدي الذكاء",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#1e3c72",
+  "theme_color": "#1e3c72",
+  "orientation": "portrait"
+}

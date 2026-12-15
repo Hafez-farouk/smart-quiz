@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3c72">
+  <title>تحدي الذكاء والثقافة - الموسوعة المتجددة</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0; padding: 0;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      color: #fff; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .container {
+      width: 95%; max-width: 720px; margin: 20px auto;
+      background: #ffffff; color: #222;
+      border-radius: 22px; padding: 25px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    }
+    header { text-align: center; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px; margin-bottom: 15px; }
+    header h1 { margin: 0; color: #1e3c72; font-size: 1.85rem; }
+    header p { margin: 5px 0 0; color: #666; font-size: 0.95rem; }
+
+    .ad-banner {
+      background: #f8f9fa; border: 1px dashed #ccc; border-radius: 10px;
+      padding: 10px; text-align: center; color: #888; font-size: 0.8rem;
+      margin: 12px 0;
+    }
+
+    .top-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      background: #eef4fb; padding: 12px 15px; border-radius: 12px;
+      margin-bottom: 15px; font-weight: bold; color: #1e3c72; font-size: 0.95rem;
+    }
+    .progress-info {
+      background: #d9edf7; color: #31708f; padding: 8px 12px; border-radius: 10px;
+      font-size: 0.85rem; text-align: center; margin-bottom: 15px; font-weight: bold;
+    }
+
+    label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+    select, button {
+      width: 100%; padding: 14px; font-size: 1.05rem; border-radius: 12px;
+      border: 2px solid #1e3c72; outline: none; cursor: pointer;
+    }
+    select { background: #fff; color: #1e3c72; font-weight: bold; margin-bottom: 18px; }
+
+    .categories-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px;
+    }
+    .cat-card {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff; border: none; border-radius: 15px; padding: 18px 12px;
+      text-align: center; cursor: pointer; transition: 0.25s;
+      box-shadow: 0 4px 12px rgba(30,60,114,0.2);
+    }
+    .cat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(30,60,114,0.35); }
+    .cat-card.daily {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+    }
+    .cat-card.math {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+    }
+    .cat-icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+    .cat-title { font-size: 1.05rem; font-weight: bold; display: block; }
+    .cat-sub { font-size: 0.8rem; opacity: 0.9; display: block; margin-top: 4px; }
+
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #f0f4f8; padding: 12px 15px; border-radius: 12px;
+      margin-bottom: 15px; font-weight: bold; color: #1e3c72;
+    }
+    .timer-badge {
+      background: #dc3545; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.9rem;
+    }
+    .question-box { font-size: 1.25rem; font-weight: bold; margin-bottom: 18px; line-height: 1.6; color: #111; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      background: #fff; color: #222; border: 2px solid #e0e0e0;
+      text-align: right; padding: 14px 16px; font-size: 1.05rem;
+      border-radius: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: #1e3c72; background: #f4f8ff; }
+    .option-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
+    .option-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+    .lifelines { display: flex; gap: 10px; margin-top: 15px; }
+    .life-btn {
+      flex: 1; background: #eef4fb; color: #1e3c72; border: 1px solid #1e3c72;
+      padding: 10px; font-size: 0.9rem; border-radius: 10px; font-weight: bold;
+    }
+    .life-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .primary-btn { background: #1e3c72; color: #fff; border: none; font-weight: bold; margin-top: 15px; }
+    .secondary-btn { background: #6c757d; color: #fff; border: none; font-weight: bold; margin-top: 10px; }
+    .reset-btn { background: transparent; color: #dc3545; border: 1px solid #dc3545; font-size: 0.85rem; padding: 8px; margin-top: 15px; }
+
+    .hidden { display: none; }
+    .result-box { text-align: center; padding: 15px 0; }
+    .score-circle {
+      width: 125px; height: 125px; border-radius: 50%; background: #1e3c72;
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: bold; margin: 0 auto 15px;
+    }
+    .share-btn { background: #25D366; color: #fff; border: none; font-weight: bold; margin-top: 10px; }
+    footer { text-align: center; font-size: 0.85rem; color: #ccc; margin: 15px 0 30px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🧠 تحدي الذكاء والثقافة</h1>
+      <p>موسوعة الألغاز المتجددة بدون تكرار في الوطن العربي</p>
+    </header>
+
+    <div class="ad-banner">مساحة إعلانات Google AdSense العلوية</div>
+
+    <div id="home-screen">
+      <div class="top-bar">
+        <span>🏆 رصيدك: <strong id="total-points">0</strong> نقطة</span>
+        <span id="rank-badge">المستوى: مبتدئ 🌱</span>
+      </div>
+
+      <div class="progress-info" id="seen-counter">
+        ✅ نظام منع التكرار نشط: لم يتم عرض الأسئلة المحلولة سابقاً
+      </div>
+
+      <label for="country">اختر دولتك للمنافسة باسمها:</label>
+      <select id="country" onchange="saveCountry()">
+        <option value="مصر 🇪🇬">جمهورية مصر العربية 🇪🇬</option>
+        <option value="السعودية 🇸🇦">المملكة العربية السعودية 🇸🇦</option>
+        <option value="الإمارات 🇦🇪">الإمارات العربية المتحدة 🇦🇪</option>
+        <option value="الكويت 🇰🇼">دولة الكويت 🇰🇼</option>
+        <option value="قطر 🇶🇦">دولة قطر 🇶🇦</option>
+        <option value="الأردن 🇯🇴">المملكة الأردنية الهاشمية 🇯🇴</option>
+        <option value="البحرين 🇧🇭">مملكة البحرين 🇧🇭</option>
+        <option value="عُمان 🇴🇲">سلطنة عُمان 🇴🇲</option>
+        <option value="العراق 🇮🇶">جمهورية العراق 🇮🇶</option>
+        <option value="المغرب 🇲🇦">المملكة المغربية 🇲🇦</option>
+        <option value="الجزائر 🇩🇿">الجمهورية الجزائرية 🇩🇿</option>
+        <option value="تونس 🇹🇳">الجمهورية التونسية 🇹🇳</option>
+        <option value="فلسطين 🇵🇸">دولة فلسطين 🇵🇸</option>
+        <option value="السودان 🇸🇩">جمهورية السودان 🇸🇩</option>
+        <option value="دولة عربية أخرى 🌍">دولة عربية أخرى 🌍</option>
+      </select>
+
+      <label>اختر نوع التحدي (أسئلة جديدة في كل مرة):</label>
+      <div class="categories-grid">
+        <button class="cat-card daily" onclick="startQuiz('daily')">
+          <span class="cat-icon">🔥</span>
+          <span class="cat-title">التحدي الشامل المتجدد (نقاط مضاعفة)</span>
+          <span class="cat-sub">أسئلة جديدة كلياً في كل جولة</span>
+        </button>
+
+        <button class="cat-card math" onclick="startQuiz('math')">
+          <span class="cat-icon">🔢</span>
+          <span class="cat-title">تحدي الذكاء الرياضي والمنطق (لا نهائي)</span>
+          <span class="cat-sub">مسائل ذكاء وأرقام تتولد تلقائياً بلا حدود</span>
+        </button>
+
+        <button class="cat-card" onclick="startQuiz('riddles')">
+          <span class="cat-icon">🧩</span>
+          <span class="cat-title">ألغاز وفوازير ذكاء</span>
+          <span class="cat-sub">فكر خارج الصندوق</span>
+        </button>
+
+        <button class="cat-card" onclick="startQuiz('islamic')">
+          <span class="cat-icon">🕌</span>
+          <span class="cat-title">ثقافة إسلامية</span>
+          <span class="cat-sub">القرآن والسيرة والتاريخ</span>
+        </button>
+
+        <button class="cat-card" onclick="startQuiz('history')">
+          <span class="cat-icon">🏛️</span>
+          <span class="cat-title">تاريخ وجغرافيا العرب</span>
+          <span class="cat-sub">عواصم وحضارات</span>
+        </button>
+
+        <button class="cat-card" onclick="startQuiz('science')">
+          <span class="cat-icon">🔬</span>
+          <span class="cat-title">علوم وطبيعة</span>
+          <span class="cat-sub">الفضاء والجسم والحيوان</span>
+        </button>
+      </div>
+
+      <button class="reset-btn" onclick="resetSeenHistory()">🔄 تصفير سجل الأسئلة المحلولة لإعادة كل الموسوعة من جديد</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+      <div class="quiz-header">
+        <span id="cat-name-display">القسم</span>
+        <span id="question-counter">1 / 10</span>
+        <span class="timer-badge">⏱️ <span id="timer">20</span>ث</span>
+      </div>
+
+      <div class="question-box" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+
+      <div class="lifelines">
+        <button class="life-btn" id="btn-5050" onclick="use5050()">💡 حذف إجابتين</button>
+        <button class="life-btn" id="btn-time" onclick="addTime()">⏳ +15 ثانية</button>
+      </div>
+
+      <button id="next-btn" class="primary-btn hidden" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+      <button class="secondary-btn" onclick="goHome()">🏠 العودة للقائمة الرئيسية</button>
+    </div>
+
+    <div id="result-screen" class="hidden result-box">
+      <h2>🎉 انتهى التحدي بنجاح!</h2>
+      <div class="score-circle" id="final-score">0</div>
+      <p id="result-message" style="font-size:1.1rem; font-weight:bold; margin-bottom:15px;"></p>
+      <button class="primary-btn" onclick="startQuiz(lastCategory)">⚡ العب جولة أخرى بأسئلة جديدة تماماً</button>
+      <button class="share-btn" onclick="shareResult()">📲 شارك نتيجتك وتحدى أصدقاءك على واتساب</button>
+      <button class="secondary-btn" onclick="goHome()">🏠 العودة للقائمة الرئيسية</button>
+    </div>
+
+    <div class="ad-banner">مساحة إعلانات Google AdSense السفلية</div>
+  </div>
+
+  <footer>تطبيق تحدي الذكاء والثقافة - موسوعة متجددة © 2026</footer>
+
+  <script src="questions.js"></script>
+  <script>
+    const catTitles = {
+      daily: "🔥 التحدي الشامل المتجدد",
+      math: "🔢 تحدي الذكاء الرياضي والمنطق",
+      riddles: "🧩 ألغاز وفوازير ذكاء",
+      islamic: "🕌 ثقافة إسلامية",
+      history: "🏛️ تاريخ وجغرافيا العرب",
+      science: "🔬 علوم وطبيعة"
+    };
+
+    let currentQuestions = [];
+    let currentIdx = 0;
+    let sessionScore = 0;
+    let totalPoints = parseInt(localStorage.getItem("hafiz_quiz_points") || "0");
+    let seenQuestions = JSON.parse(localStorage.getItem("hafiz_seen_questions") || "[]");
+    let timerInterval;
+    let timeLeft = 20;
+    let used5050 = false;
+    let usedTime = false;
+    let isDaily = false;
+    let lastCategory = "daily";
+
+    function initApp() {
+      const savedCountry = localStorage.getItem("hafiz_quiz_country");
+      if (savedCountry) document.getElementById("country").value = savedCountry;
+      updatePointsUI();
+      updateSeenUI();
+    }
+
+    function saveCountry() {
+      localStorage.setItem("hafiz_quiz_country", document.getElementById("country").value);
+    }
+
+    function updatePointsUI() {
+      document.getElementById("total-points").innerText = totalPoints;
+      let rank = "مبتدئ 🌱";
+      if (totalPoints >= 1000) rank = "أسطورة الذكاء 💎";
+      else if (totalPoints >= 500) rank = "عبقري العرب 👑";
+      else if (totalPoints >= 250) rank = "مثقف بارع 🎓";
+      else if (totalPoints >= 100) rank = "متحدي نشيط ⭐";
+      document.getElementById("rank-badge").innerText = "المستوى: " + rank;
+    }
+
+    function updateSeenUI() {
+      const totalBank = questionBank.riddles.length + questionBank.islamic.length + questionBank.history.length + questionBank.science.length;
+      document.getElementById("seen-counter").innerText =
+        `📚 بنك الأسئلة: ${totalBank} سؤال ثقافي + أسئلة ذكاء رياضي لا نهائية | أتممت: ${seenQuestions.length} سؤال`;
+    }
+
+    function shuffle(array) {
+      let arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // محرك توليد مسائل ذكاء ومنطق رياضي لا نهائية بدون تكرار
+    function generateMathQuestions(count) {
+      let generated = [];
+      for (let i = 0; i < count; i++) {
+        const type = Math.floor(Math.random() * 4);
+        let q = "", correctAns = 0, options = [];
+
+        if (type === 0) {
+          // متتالية ذكاء
+          let start = Math.floor(Math.random() * 15) + 2;
+          let step = Math.floor(Math.random() * 7) + 3;
+          q = `أكمل المتتالية الذكية: ${start} ، ${start + step} ، ${start + step*2} ، ${start + step*3} ، ( ؟ )`;
+          correctAns = start + step*4;
+        } else if (type === 1) {
+          // لغز عمري أو عددي
+          let x = Math.floor(Math.random() * 12) + 4;
+          let mult = Math.floor(Math.random() * 3) + 2;
+          let add = Math.floor(Math.random() * 10) + 5;
+          let total = (x * mult) + add;
+          q = `عدد إذا ضربته في ${mult} ثم أضفت للناتج ${add} أصبح الناتج ${total}، فما هو العدد؟`;
+          correctAns = x;
+        } else if (type === 2) {
+          // حساب سريع
+          let a = Math.floor(Math.random() * 25) + 12;
+          let b = Math.floor(Math.random() * 15) + 6;
+          let c = Math.floor(Math.random() * 10) + 2;
+          q = `احسب بذكاء بدون آلة حاسبة: (${a} × ${c}) + ${b} = ؟`;
+          correctAns = (a * c) + b;
+        } else {
+          // متتالية مضاعفة
+          let start = Math.floor(Math.random() * 4) + 2;
+          q = `اكتشف النمط وأكمل: ${start} ، ${start*2} ، ${start*4} ، ${start*8} ، ( ؟ )`;
+          correctAns = start * 16;
+        }
+
+        let wrong1 = correctAns + Math.floor(Math.random() * 5) + 1;
+        let wrong2 = correctAns - (Math.floor(Math.random() * 4) + 1);
+        let wrong3 = correctAns + 10;
+        if (wrong2 <= 0) wrong2 = correctAns + 7;
+
+        let rawOpts = shuffle([correctAns, wrong1, wrong2, wrong3]);
+        let ansIndex = rawOpts.indexOf(correctAns);
+        generated.push({
+          q: q,
+          options: rawOpts.map(String),
+          answer: ansIndex,
+          isDynamic: true
+        });
+      }
+      return generated;
+    }
+
+    function getUnseenQuestions(pool, count) {
+      let unseen = pool.filter(item => !seenQuestions.includes(item.q));
+      if (unseen.length < count) {
+        // إذا أتم اللاعب كل أسئلة هذا القسم، نكمل من الباقي مع تنبيهه
+        let remaining = pool.filter(item => seenQuestions.includes(item.q));
+        unseen = [...unseen, ...shuffle(remaining)];
+      }
+      return shuffle(unseen).slice(0, count);
+    }
+
+    function startQuiz(category) {
+      lastCategory = category;
+      isDaily = (category === "daily");
+
+      if (category === "math") {
+        currentQuestions = generateMathQuestions(10);
+      } else if (isDaily) {
+        let all = [
+          ...questionBank.riddles,
+          ...questionBank.islamic,
+          ...questionBank.history,
+          ...questionBank.science
+        ];
+        let culturalPart = getUnseenQuestions(all, 7);
+        let mathPart = generateMathQuestions(3);
+        currentQuestions = shuffle([...culturalPart, ...mathPart]);
+      } else {
+        currentQuestions = getUnseenQuestions(questionBank[category], 10);
+      }
+
+      currentIdx = 0;
+      sessionScore = 0;
+      used5050 = false;
+      usedTime = false;
+
+      document.getElementById("btn-5050").disabled = false;
+      document.getElementById("btn-time").disabled = false;
+      document.getElementById("cat-name-display").innerText = catTitles[category];
+      document.getElementById("home-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+
+      showQuestion();
+    }
+
+    function showQuestion() {
+      clearInterval(timerInterval);
+      timeLeft = 20;
+      document.getElementById("timer").innerText = timeLeft;
+      document.getElementById("next-btn").classList.add("hidden");
+      document.getElementById("question-counter").innerText = `${currentIdx + 1} / ${currentQuestions.length}`;
+
+      const qObj = currentQuestions[currentIdx];
+      document.getElementById("question-text").innerText = qObj.q;
+
+      // تسجيل السؤال في سجل الأسئلة المعروضة لمنع تكراره مستقبلاً
+      if (!qObj.isDynamic && !seenQuestions.includes(qObj.q)) {
+        seenQuestions.push(qObj.q);
+        localStorage.setItem("hafiz_seen_questions", JSON.stringify(seenQuestions));
+        updateSeenUI();
+      }
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      qObj.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt;
+        btn.dataset.index = idx;
+        btn.onclick = () => checkAnswer(idx, btn);
+        optionsContainer.appendChild(btn);
+      });
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").innerText = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          timeOut();
+        }
+      }, 1000);
+    }
+
+    function timeOut() {
+      const qObj = currentQuestions[currentIdx];
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (parseInt(b.dataset.index) === qObj.answer) b.classList.add("correct");
+      });
+      document.getElementById("next-btn").classList.remove("hidden");
+    }
+
+    function checkAnswer(selectedIndex, btn) {
+      clearInterval(timerInterval);
+      const qObj = currentQuestions[currentIdx];
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      if (selectedIndex === qObj.answer) {
+        btn.classList.add("correct");
+        let pts = isDaily ? 20 : 10;
+        sessionScore += pts;
+        totalPoints += pts;
+        localStorage.setItem("hafiz_quiz_points", totalPoints);
+        updatePointsUI();
+      } else {
+        btn.classList.add("wrong");
+        buttons.forEach(b => {
+          if (parseInt(b.dataset.index) === qObj.answer) b.classList.add("correct");
+        });
+      }
+      document.getElementById("next-btn").classList.remove("hidden");
+    }
+
+    function use5050() {
+      if (used5050) return;
+      used5050 = true;
+      document.getElementById("btn-5050").disabled = true;
+      const qObj = currentQuestions[currentIdx];
+      const buttons = Array.from(document.querySelectorAll(".option-btn"));
+      let wrongButtons = buttons.filter(b => parseInt(b.dataset.index) !== qObj.answer);
+      shuffle(wrongButtons).slice(0, 2).forEach(b => {
+        b.style.visibility = "hidden";
+      });
+    }
+
+    function addTime() {
+      if (usedTime) return;
+      usedTime = true;
+      document.getElementById("btn-time").disabled = true;
+      timeLeft += 15;
+      document.getElementById("timer").innerText = timeLeft;
+    }
+
+    function nextQuestion() {
+      currentIdx++;
+      if (currentIdx < currentQuestions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      clearInterval(timerInterval);
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      document.getElementById("final-score").innerText = `+${sessionScore}`;
+
+      const country = document.getElementById("country").value;
+      document.getElementById("result-message").innerText =
+        `رائع! رفعت اسم ${country} وحصلت على ${sessionScore} نقطة جديدة. رصيدك الكلي الآن: ${totalPoints} نقطة 🏆`;
+    }
+
+    function shareResult() {
+      const country = document.getElementById("country").value;
+      const text = `🧠 حققت ${sessionScore} نقطة في تطبيق "تحدي الذكاء والثقافة" باسم ${country}! هل تستطيع هزيمتي؟`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function resetSeenHistory() {
+      seenQuestions = [];
+      localStorage.removeItem("hafiz_seen_questions");
+      updateSeenUI();
+      alert("تم تصفير سجل الأسئلة بنجاح! ستبدأ الموسوعة معك من جديد.");
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("home-screen").classList.remove("hidden");
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
