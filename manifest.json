@@ -1,15 +1,20 @@
 {
   "name": "تحدي الذكاء والثقافة",
   "short_name": "تحدي الذكاء",
-  "start_url": "index.html",
+  "start_url": "/smart-quiz/",
   "display": "standalone",
   "background_color": "#1e3c72",
   "theme_color": "#1e3c72",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "https://flaticon.com
+      "src": "https://githubusercontent.com",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://githubusercontent.com",
       "sizes": "512x512",
       "type": "image/png"
     }
   ]
+}
